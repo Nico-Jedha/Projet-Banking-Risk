@@ -8,6 +8,7 @@
 ## 📖 Résumé Exécutif
 
 **Le Problème :** Une banque indienne majeure refuse 40% des demandes de prêts, freinant sa croissance dans un contexte économique porteur (+6.2% de PIB), faute de données historiques fiables pour évaluer le risque.
+
 **La Solution :** Une approche par "Transfer Learning" métier. Analyse d'un marché mature (USA - 80% de remboursement) pour identifier les variables clés du défaut de paiement et calibrer un modèle prédictif applicable à l'Inde.
 
 > **Impact Clé :** Modèle prédictif atteignant **90% de précision**, permettant de sécuriser l'octroi de crédit et de proposer une tarification ajustée au risque.
@@ -38,7 +39,7 @@ Ce projet déploie une architecture "Medaillon" (Bronze/Silver/Gold) pour garant
     * *Gold :* Encodage (One-Hot), Feature Engineering (Ratios Dette/Revenu) pour le ML.
 * **Visualisation :** **Power BI** connecté en DirectQuery.
 
-![Architecture Pipeline](Image\Pipeline_Projet_BankingRisk.png)
+![Architecture Pipeline](Image/Pipeline_Projet_BankingRisk.png)
 
 ---
 
