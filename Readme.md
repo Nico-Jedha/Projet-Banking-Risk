@@ -33,41 +33,68 @@ L'analyse exploratoire et la modélisation ont permis de dégager trois axes str
 Ce projet déploie une architecture "Medaillon" (Bronze/Silver/Gold) pour garantir l'intégrité des données tout au long du pipeline.
 
 * **Ingestion :** Extraction des données brutes depuis Kaggle vers **PostgreSQL (Neon)**.
-* **Transformation (Python/Pandas) :**
-    * *Bronze :* Stockage immuable (Raw).
-    * *Silver :* Nettoyage, typage, gestion des NaN.
-    * *Gold :* Encodage (One-Hot), Feature Engineering (Ratios Dette/Revenu) pour le ML.
+* **Transformation (Python/Pandas - PBI/DAX) :**
+    * *Bronze (raw):* Stockage immuable.
+    * *Silver (clean):* Nettoyage, typage, gestion des NaN.
+    * *Gold (ready for ML):* Encodage (One-Hot), Feature Engineering (Ratios Dette/Revenu).
 * **Visualisation :** **Power BI** connecté en DirectQuery.
 
 ![Architecture Pipeline](Image/Pipeline_Projet_BankingRisk.png)
 
 ---
 
+## 💻 Méthodologie et Transformations (ELT)
+
+* **Phase 1 : Nettoyage et Feature Engineering** 
+
+* Avant l'analyse, les données ont subi un traitement rigoureux (Script Python) :
+    * Nettoyage Standard :  
+        * Suppression des espaces (strip), correction des types (ID en string).
+    * Création de segments (Binning) :  
+        * Âge : <25, <35, <49, <60, >=60.  
+        * Montant du prêt : Segments de <9k$, 9-15k$, 15-21k$, >21k$+.  
+    * Calcul de Ratios :  
+        * debt_to_income_rating classé en 4 niveaux (Excellent <20% à Danger >43%).
+    * Harmonisation des Scores de Crédit :  
+        * Mapping du Score CIBIL (Inde) pour qu'il soit comparable aux standards FICO (USA).
+* **Phase 2 : Modélisation (Machine Learning)**
+
+* Objectif : Entraîner un modèle supervisé pour automatiser la décision d'approbation.
+    * Algorithmes testés : Régression Logistique vs Random Forest.
+    * Processus : Entraînement sur les profils USA (Risque avéré) pour prédire les décisions sur le marché Indien.
+
+---
 ## 🛠️ Installation et Utilisation
 
 Cloner le projet :
 ```bash
 git clone [https://github.com/Nico-Jedha/Projet-Banking-Risk.git](https://github.com/Nico-Jedha/Projet-Banking-Risk.git)
-
+```
 ---
 
 ## 📂 Structure du Projet
-
 ```bash
 📦 projet-banking-risk
 │
-├── 📂 data/
-│   ├── raw/          # Datasets bruts (ne pas modifier)
-│   └── processed/    # Datasets nettoyés (Silver layer)
+├── 📂 Dataset/
+│       ├── raw/          # Datasets bruts (ne pas modifier)
+│       │   ├── loan_approval_raw.csv
+│       │   └── loan_confirmation_raw.csv
+│       └── processed/    # Datasets nettoyés (Silver layer)
+│           ├── loan_approval_clean.csv
+│           └── loan_confirmation_clean.csv
 │
-├── 📓 notebooks/
-│   └── Loan_Final_Project.ipynb  # Pipeline complet : Cleaning, EDA, ML
+├── 📷 Image/ 
+│       └── Screenshot from Notebook-EDA 
 │
-├── 📊 dashboard/
-│   └── PBI - Loan Approval Analysis.pbix  # Dashboard Power BI final
+├── 📓 Notebook/
+│       └── Loan_Final_Project.ipynb  # Pipeline complet : Cleaning, EDA, ML
 │
-├── 📝 report/
-│   └── Presentation_Projet.pptx  # Support de présentation
+├── 📊 Dashboard/
+│       └── Loan_Dashboards_final.pbix  # Dashboard Power BI final
 │
-├── 📄 requirements.txt # Dépendances Python (pandas, scikit-learn, psycopg2, etc.)
-└── 📄 README.md
+├── 📝 Report/
+│       └── Fullstack_Jedha_DataAnalysis_Report_BankingRisk_Loan_Projet.pdf  # Support de présentation format PDF
+│       └── Fullstack_Jedha_DataAnalysis_Report_BankingRisk_Loan_Project.mp4 # Support de présentation format Video
+│
+└── 📄 Readme.md
