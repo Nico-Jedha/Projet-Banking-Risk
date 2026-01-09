@@ -22,9 +22,9 @@ L'analyse exploratoire et la modélisation ont permis de dégager trois axes str
 1.  **Corrélation Score/Risque :** Aux USA, les clients "Risky" paient jusqu'à 20% d'intérêts. Ce *Risk-Based Pricing* est absent en Inde et doit être implémenté.
 2.  **Facteurs de Solvabilité :** La durée du prêt est critique. Les prêts courts (< 6 ans) présentent un meilleur taux de remboursement.
 3.  **Performance du Modèle :**
-    * **Algorithme retenu :** Random Forest (vs Logistic Regression).
-    * **Précision :** 90.2%
-    * **Precision Score (Target 1) :** 89.57%
+    * **Algorithme retenu :** Logistic Regression vs Random Forest.
+    * **Accuracy :** 88.33% < Random Forest 90.2%
+    * **Precision Score :** 90.06% > Random Forest 89.57%
 
 ---
 
